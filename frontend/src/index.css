@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-dark: #090d16;
+    --bg-card: #0d1527;
+    --bg-card-hover: #121e36;
+    --neon-blue: #00f2fe;
+    --neon-purple: #9b51e0;
+    --neon-green: #10b981;
+    --neon-orange: #f59e0b;
+    --neon-red: #ef4444;
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+    --border-neon: rgba(0, 242, 254, 0.15);
+  }
+
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Cyber Glassmorphism & Neon Glow Elements */
+.cyber-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-neon);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4), 
+              inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cyber-card:hover {
+  border-color: rgba(0, 242, 254, 0.4);
+  box-shadow: 0 10px 30px rgba(0, 242, 254, 0.1),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.cyber-card-active {
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
+}
+
+/* Neon Text Glows */
+.text-neon-glow {
+  text-shadow: 0 0 8px rgba(0, 242, 254, 0.6);
+}
+
+.text-neon-red {
+  text-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+}
+
+.btn-cyber {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: #090d16;
+  font-weight: 600;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-cyber:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 20px rgba(0, 242, 254, 0.6);
+}
+
+/* Scrollbars styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090d16;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #111d35;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00f2fe;
+}
+
+/* React Flow custom panel */
+.react-flow__node-customNode {
+  padding: 12px;
+  border-radius: 8px;
+  background: #0d1527;
+  border: 1.5px solid #1e3a8a;
+  color: #fff;
+  width: 200px;
+  font-size: 11px;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.react-flow__node-customNode.critical {
+  border-color: #ef4444;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.4);
+}
+
+.react-flow__node-customNode.high {
+  border-color: #f97316;
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.4);
+}
+
+.react-flow__node-customNode.medium {
+  border-color: #f59e0b;
+}
+
+.react-flow__node-customNode.low {
+  border-color: #10b981;
+}
+
+.react-flow__node-customNode.attack-path {
+  border-color: #dc2626;
+  background: #18090f;
+  box-shadow: 0 0 15px #dc2626;
+}
+
+.react-flow__handle {
+  background: #00f2fe !important;
+  width: 8px !important;
+  height: 8px !important;
+  border: 1px solid #090d16 !important;
+}
+
+/* Custom animations */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.cyber-grid-bg {
+  position: relative;
+}
+
+.cyber-grid-bg::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: 
+    linear-gradient(rgba(0, 242, 254, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 242, 254, 0.03) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none;
+  z-index: 0;
+}
